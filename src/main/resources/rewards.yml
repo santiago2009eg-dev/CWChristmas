@@ -1,0 +1,202 @@
+# ============================================================
+#  CWChristmas - Recompensas (una por día, del 13 al 25)
+#
+#  IMPORTANTE: los comandos de ejemplo de dinero, Terracoins y llaves
+#  son PLANTILLAS. Cámbialos por los comandos reales de tus plugins.
+#
+#  Placeholders en comandos, mensajes e items: {player} {uuid} {day} {reward} {prefix}
+#  Los comandos se ejecutan desde la consola (sin "/").
+#
+#  Campos por día:
+#    name:         nombre mostrado en el menú
+#    description:  líneas mostradas en el lore (si hidden: true se oculta)
+#    hidden:       true = muestra ??? en vez de la descripción
+#    commands:     lista de comandos de consola
+#    items:        lista de objetos (material, amount, name, lore, enchants, glow)
+#    messages:     mensajes al jugador al reclamar
+#    options:      (sorpresa) premios al azar con "weight" (peso)
+#    rank: true    entrega el rango temporal configurado en config.yml
+# ============================================================
+
+days:
+  13:
+    name: "&6&lBolsa de Dinero"
+    description:
+      - "&7Una pequeña fortuna navideña."
+      - "&7Recibes: &a$5,000"
+    commands:
+      - "eco give {player} 5000"
+    messages:
+      - "{prefix} &aHas recibido &6$5,000 &apor el día &f13&a. ¡Feliz Navidad!"
+
+  14:
+    name: "&b&lTerracoins Navideñas"
+    description:
+      - "&7Terracoins para tu aventura."
+      - "&7Recibes: &b150 Terracoins"
+    commands:
+      - "terracoins give {player} 150"   # <-- CAMBIAR por tu comando real
+    messages:
+      - "{prefix} &aHas recibido &b150 Terracoins&a."
+
+  15:
+    name: "&e&lLlaves Festivas"
+    description:
+      - "&7Abre cofres con el espíritu navideño."
+      - "&7Recibes: &e2 llaves"
+    commands:
+      - "crate key give {player} navidad 2"   # <-- CAMBIAR por tu comando real
+    messages:
+      - "{prefix} &aHas recibido &e2 Llaves Festivas&a."
+
+  16:
+    name: "&d&lObjetos Especiales"
+    description:
+      - "&7Galletas y manzanas de Santa."
+    items:
+      - material: COOKIE
+        amount: 16
+        name: "&c&lGalletas de Santa"
+        lore:
+          - "&7Horneadas en el Polo Norte."
+      - material: GOLDEN_APPLE
+        amount: 3
+        name: "&6&lManzanas Navideñas"
+        lore:
+          - "&7Un regalo de CRAFTWARMC."
+    messages:
+      - "{prefix} &aHas recibido &dObjetos Especiales&a."
+
+  17:
+    name: "&6&lBolsa de Dinero"
+    description:
+      - "&7Más dinero para las fiestas."
+      - "&7Recibes: &a$10,000"
+    commands:
+      - "eco give {player} 10000"
+    messages:
+      - "{prefix} &aHas recibido &6$10,000&a."
+
+  18:
+    name: "&e&lLlaves Festivas"
+    description:
+      - "&7Recibes: &e3 llaves"
+    commands:
+      - "crate key give {player} navidad 3"   # <-- CAMBIAR
+    messages:
+      - "{prefix} &aHas recibido &e3 Llaves Festivas&a."
+
+  19:
+    name: "&d&l¡Recompensa Sorpresa!"
+    hidden: true
+    messages:
+      - "{prefix} &d&l¡SORPRESA! &7Abriste un regalo misterioso..."
+    # Se elige UNA opción al azar según su peso (weight)
+    options:
+      dinero:
+        weight: 40
+        name: "&6Dinero"
+        commands:
+          - "eco give {player} 15000"
+        messages:
+          - "{prefix} &aTe tocó &6$15,000&a."
+      terracoins:
+        weight: 30
+        name: "&bTerracoins"
+        commands:
+          - "terracoins give {player} 300"   # <-- CAMBIAR
+        messages:
+          - "{prefix} &aTe tocaron &b300 Terracoins&a."
+      llaves:
+        weight: 20
+        name: "&eLlaves"
+        commands:
+          - "crate key give {player} navidad 4"   # <-- CAMBIAR
+        messages:
+          - "{prefix} &aTe tocaron &e4 Llaves Festivas&a."
+      objeto:
+        weight: 10
+        name: "&dObjeto raro"
+        items:
+          - material: DIAMOND
+            amount: 8
+            name: "&b&lDiamantes Helados"
+        messages:
+          - "{prefix} &aTe tocaron &b8 Diamantes Helados&a."
+
+  20:
+    name: "&b&lTerracoins Navideñas"
+    description:
+      - "&7Recibes: &b250 Terracoins"
+    commands:
+      - "terracoins give {player} 250"   # <-- CAMBIAR
+    messages:
+      - "{prefix} &aHas recibido &b250 Terracoins&a."
+
+  21:
+    name: "&d&lObjetos Especiales"
+    description:
+      - "&7Herramientas congeladas."
+    items:
+      - material: DIAMOND_PICKAXE
+        amount: 1
+        name: "&b&lPico de Hielo"
+        lore:
+          - "&7Forjado con nieve eterna."
+        enchants:
+          - "efficiency:4"
+          - "unbreaking:3"
+          - "fortune:2"
+      - material: COOKED_BEEF
+        amount: 32
+        name: "&6&lFestín Navideño"
+    messages:
+      - "{prefix} &aHas recibido &dObjetos Especiales&a."
+
+  22:
+    name: "&6&lBolsa de Dinero"
+    description:
+      - "&7Recibes: &a$25,000"
+    commands:
+      - "eco give {player} 25000"
+    messages:
+      - "{prefix} &aHas recibido &6$25,000&a."
+
+  23:
+    name: "&e&lLlaves Festivas"
+    description:
+      - "&7Recibes: &e5 llaves"
+    commands:
+      - "crate key give {player} navidad 5"   # <-- CAMBIAR
+    messages:
+      - "{prefix} &aHas recibido &e5 Llaves Festivas&a."
+
+  24:
+    name: "&5&lRecompensa Épica"
+    description:
+      - "&7La víspera de Navidad trae un gran premio:"
+      - "&a$50,000 &7+ &b500 Terracoins &7+ &e5 Llaves"
+      - "&7+ lingotes de netherita"
+    commands:
+      - "eco give {player} 50000"
+      - "terracoins give {player} 500"        # <-- CAMBIAR
+      - "crate key give {player} navidad 5"   # <-- CAMBIAR
+    items:
+      - material: NETHERITE_INGOT
+        amount: 2
+        name: "&5&lLingote de Nochebuena"
+        glow: true
+    messages:
+      - "{prefix} &5&l¡RECOMPENSA ÉPICA! &7Mañana te espera el regalo final."
+
+  25:
+    name: "&c&lRANGO NAVIDAD"
+    description:
+      - "&7El gran regalo final:"
+      - "&c&lRANGO NAVIDAD &7por 7 días"
+    # Entrega el rango temporal con LuckPerms (ver sección "rank" de config.yml)
+    rank: true
+    # Opcional: premios extra junto al rango
+    commands: []
+    items: []
+    messages: []

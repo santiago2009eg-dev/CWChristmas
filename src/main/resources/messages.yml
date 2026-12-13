@@ -1,0 +1,108 @@
+# ============================================================
+#  CWChristmas - Mensajes (usa & para colores, &#RRGGBB para hex)
+#  {prefix} se reemplaza por el prefijo oficial.
+# ============================================================
+
+prefix: "&8[&c&lCRAFTWARMC &f&lNAVIDAD&8]"
+
+no-permission: "&cNo tienes permiso para hacer eso."
+only-players: "&cSolo los jugadores pueden usar este comando."
+reload-ok: "&aConfiguración recargada correctamente."
+
+event-not-started-on-open: "&7El evento &c&lCRAFTWARMC CHRISTMAS 2026 &7comienza el &f{start}&7."
+event-ended-on-open: "&7El evento &c&lCRAFTWARMC CHRISTMAS 2026 &7ya terminó. ¡Gracias por participar!"
+join-reminder: "&a¡Tienes un regalo navideño disponible hoy! &7Usa &f/navidad &7para reclamarlo."
+
+gui:
+  title: "&c&lCALENDARIO NAVIDEÑO &8| &fCRAFTWARMC"
+  hidden-description: "&8Recompensa: &d&k??????"
+  info:
+    name: "&c&lCRAFTWARMC CHRISTMAS 2026"
+    lore:
+      - "&7Reclama un regalo cada día."
+      - "&7Se desbloquean a las &f00:00 &7(hora de México)."
+      - ""
+      - "&8Hoy: &f{today}"
+      - "&8Reclamados: &a{claimed}&7/&f{total}"
+      - ""
+      - "&6¡El día final esconde una gran sorpresa!"
+  close:
+    name: "&c&lCerrar"
+    lore:
+      - "&7Haz clic para cerrar el menú."
+  available:
+    name: "&a&lRECOMPENSA DISPONIBLE"
+    lore:
+      - "&7Haz clic para reclamar tu regalo."
+      - ""
+      - "&8Día: &f{date}"
+      - "{description}"
+  claimed:
+    name: "&a&lRECOMPENSA RECLAMADA"
+    lore:
+      - "&7Ya reclamaste este regalo."
+      - ""
+      - "&8Día: &f{date}"
+  locked:
+    name: "&c&lRECOMPENSA BLOQUEADA"
+    lore:
+      - "&7Todavía no puedes reclamar este regalo."
+      - ""
+      - "&8Se desbloquea: &f{date} &8a las 00:00"
+  expired:
+    name: "&c&lRECOMPENSA BLOQUEADA"
+    lore:
+      - "&7Todavía no puedes reclamar este regalo."
+      - ""
+      - "&8Día: &f{date}"
+      - "&cEste día ya pasó y no se puede recuperar."
+
+errors:
+  no-reward: "&cEste día no tiene una recompensa configurada."
+  already-claimed: "&cYa reclamaste el regalo del día &f{date}&c."
+  not-yet: "&cEste regalo se desbloquea el &f{date} &ca las 00:00."
+  expired: "&cEl día &f{date} &cya pasó. No se pueden recuperar regalos de días anteriores."
+  event-not-started: "&cEl evento todavía no ha comenzado."
+  event-ended: "&cEl evento ya terminó."
+
+claim:
+  inventory-full: "&eTu inventario estaba lleno: algunos objetos cayeron al suelo."
+
+rank:
+  unavailable: "&cEl regalo del rango no se puede entregar ahora mismo. Avisa al staff."
+  already: "&cYa recibiste el rango &c&lNAVIDAD &cantes."
+  failed: "&cNo se pudo entregar el rango. Tu regalo NO se consumió, inténtalo de nuevo o avisa al staff."
+  title: "&c&l¡FELIZ NAVIDAD!"
+  subtitle: "&fRango &c&lNAVIDAD &fpor {days} días"
+  message:
+    - ""
+    - "&c&l¡FELIZ NAVIDAD!"
+    - ""
+    - "&fHas conseguido el rango especial &c&lNAVIDAD&f por {days} días."
+    - ""
+    - "&6¡Gracias por celebrar la Navidad con CRAFTWARMC!"
+    - ""
+  broadcast:
+    - "{prefix} &f{player} &7ha reclamado el regalo final y obtuvo el rango &c&lNAVIDAD&7. &6¡Feliz Navidad!"
+
+admin:
+  usage:
+    - "&8[&c&lCWChristmas&8] &7Comandos:"
+    - "&f/cwchristmas reload &8- &7Recarga la configuración"
+    - "&f/cwchristmas give <jugador> <día> [force] &8- &7Entrega una recompensa"
+    - "&f/cwchristmas reset <jugador> &8- &7Reinicia el calendario de un jugador"
+    - "&f/cwchristmas setday <día|off> &8- &7Fuerza el día activo"
+    - "&f/cwchristmas info <jugador> &8- &7Consulta recompensas reclamadas"
+  player-not-found: "&cNo se encontró al jugador &f{player}&c (para give debe estar conectado)."
+  unknown-day: "&cDía inválido. Usa un día del evento (ej: 13 a 25)."
+  give-ok: "&aRecompensa del día &f{day} &aentregada a &f{player}&a."
+  give-already: "&c{player} ya reclamó el día {day}. Usa &f/cwchristmas give {player} {day} force &csi quieres entregarla de nuevo."
+  give-failed: "&cNo se pudo entregar la recompensa (revisa la consola)."
+  reset-ok: "&aCalendario de &f{player} &areiniciado."
+  setday-ok: "&aDía activo forzado a &f{date}&a. Todos los jugadores verán ese día como 'hoy'. Usa &f/cwchristmas setday off &apara volver al reloj real."
+  setday-off: "&aVolviste al reloj real ({date})."
+  info-header: "&8[&c&lCWChristmas&8] &7Información de &f{player}&7:"
+  info-claimed: "&7Días reclamados (&f{count}&7): &a{days}"
+  info-none: "&7Días reclamados: &cninguno"
+  info-rank-yes: "&7Rango NAVIDAD: &aentregado &7(expira: &f{expires}&7)"
+  info-rank-no: "&7Rango NAVIDAD: &cno entregado"

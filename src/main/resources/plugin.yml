@@ -1,0 +1,24 @@
+name: CWChristmas
+version: '${project.version}'
+main: net.craftwarmc.cwchristmas.CWChristmasPlugin
+api-version: '1.20'
+author: CRAFTWARMC NETWORK
+description: Calendario navideño de recompensas diarias - CRAFTWARMC CHRISTMAS 2026
+softdepend: [LuckPerms]
+
+commands:
+  navidad:
+    description: Abre el calendario navideño
+    usage: /navidad
+    aliases: [christmas]
+  cwchristmas:
+    description: Administración de CWChristmas
+    usage: /cwchristmas <reload|give|reset|setday|info>
+
+permissions:
+  cwchristmas.use:
+    description: Permite abrir el calendario navideño y reclamar recompensas
+    default: true
+  cwchristmas.admin:
+    description: Permite administrar CWChristmas
+    default: op

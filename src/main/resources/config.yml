@@ -1,0 +1,138 @@
+# ============================================================
+#  CWChristmas - CRAFTWARMC CHRISTMAS 2026
+#  Configuración principal. Usa /cwchristmas reload para aplicar cambios.
+# ============================================================
+
+event:
+  name: "CRAFTWARMC CHRISTMAS 2026"
+  # Zona horaria usada para desbloquear cada día a las 00:00
+  timezone: "America/Mexico_City"
+  # Formato: AAAA-MM-DD  (el evento debe durar menos de 31 días)
+  start-date: "2026-12-13"
+  end-date: "2026-12-25"
+
+# Aviso al entrar al servidor si hay un regalo disponible hoy
+join-reminder: true
+
+# ---------------- RANGO NAVIDAD (día final) ----------------
+rank:
+  # Grupo de LuckPerms que se entrega de forma TEMPORAL
+  group: "navidad"
+  duration-days: 7
+  # Si el grupo no existe en LuckPerms, el plugin lo crea (con el prefijo de abajo)
+  create-group-if-missing: true
+  prefix: "&c&l[NAVIDAD] "
+  prefix-priority: 100
+
+# ---------------- DISEÑO DEL INVENTARIO ----------------
+gui:
+  # Casillas (0-53) de cada día, en orden: 13,14,15...25
+  day-slots: [10, 11, 12, 13, 14, 15, 16, 20, 21, 22, 23, 24, 31]
+  info-slot: 4
+  close-slot: 49
+  # Cristales de fondo (se alternan en patrón de tablero)
+  filler-pattern:
+    - RED_STAINED_GLASS_PANE
+    - GREEN_STAINED_GLASS_PANE
+    - WHITE_STAINED_GLASS_PANE
+  corner-material: YELLOW_STAINED_GLASS_PANE
+  corners: [0, 8, 45, 53]
+  # Decoración extra con formato "casilla:MATERIAL"
+  extra-items:
+    - "1:SNOWBALL"
+    - "7:SNOWBALL"
+    - "2:SPRUCE_SAPLING"
+    - "6:SPRUCE_SAPLING"
+    - "3:SNOW_BLOCK"
+    - "5:SNOW_BLOCK"
+    - "46:SNOWBALL"
+    - "52:SNOWBALL"
+    - "47:SPRUCE_SAPLING"
+    - "51:SPRUCE_SAPLING"
+    - "48:COOKIE"
+    - "50:COOKIE"
+  materials:
+    # Los regalos disponibles alternan estos materiales (cajas = regalos)
+    available:
+      - RED_SHULKER_BOX
+      - GREEN_SHULKER_BOX
+      - WHITE_SHULKER_BOX
+    claimed: EMERALD
+    locked: BARRIER
+    final-available: CHEST
+    final-claimed: EMERALD_BLOCK
+    final-locked: BARRIER
+    info: NETHER_STAR
+    close: BARRIER
+  # Casillas alrededor del cofre dorado del día final (se animan mientras el menú está abierto)
+  final-decor-slots: [30, 32, 38, 39, 40, 41, 42]
+  final-decor-frames:
+    - YELLOW_STAINED_GLASS_PANE
+    - ORANGE_STAINED_GLASS_PANE
+    - WHITE_STAINED_GLASS_PANE
+  animation-ticks: 10
+
+# ---------------- SONIDOS Y PARTÍCULAS ----------------
+# Los sonidos usan el nombre del recurso de Minecraft (ej: entity.player.levelup)
+# Las partículas aceptan: type, count, spread, speed, y-offset, color (#RRGGBB para DUST), size
+effects:
+  open:
+    sound: "block.amethyst_block.chime"
+    volume: 1.0
+    pitch: 1.4
+    particles:
+      nieve:
+        type: SNOWFLAKE
+        count: 60
+        spread: 1.2
+        speed: 0.02
+        y-offset: 1.6
+  claim:
+    sound: "entity.player.levelup"
+    volume: 1.0
+    pitch: 1.2
+    particles:
+      verde:
+        type: DUST
+        color: "#22DD44"
+        size: 1.5
+        count: 25
+        spread: 0.6
+      blanco:
+        type: SNOWFLAKE
+        count: 25
+        spread: 0.6
+        speed: 0.03
+      dorado:
+        type: DUST
+        color: "#FFC800"
+        size: 1.5
+        count: 25
+        spread: 0.6
+  final:
+    sound: "ui.toast.challenge_complete"
+    volume: 1.0
+    pitch: 1.0
+    duration-ticks: 80
+    particles:
+      verde:
+        type: DUST
+        color: "#22DD44"
+        size: 2.0
+        count: 60
+        spread: 1.0
+      dorado:
+        type: DUST
+        color: "#FFC800"
+        size: 2.0
+        count: 80
+        spread: 1.0
+      blanco:
+        type: SNOWFLAKE
+        count: 60
+        spread: 1.0
+        speed: 0.05
+  deny:
+    sound: "entity.villager.no"
+    volume: 1.0
+    pitch: 1.0
